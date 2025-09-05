@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const FLAG_ENDPOINT = "https://wgg522pwivhvi5gqsn675gth3q0otdja.lambda-url.us-east-1.on.aws/616363"; // e.g., https://.../your-flag-endpoint
+const FLAG_ENDPOINT = "https://wgg522pwivhvi5gqsn675gth3q0otdja.lambda-url.us-east-1.on.aws/616363"; 
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -26,9 +26,7 @@ export default function App() {
         }
       }
     })();
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -51,8 +49,6 @@ export default function App() {
 
     return () => clearInterval(id);
   }, [loading, flag]);
-
-  if (loading) return <div>Loading...</div>;
 
   return (
     <ul aria-label="flag">
